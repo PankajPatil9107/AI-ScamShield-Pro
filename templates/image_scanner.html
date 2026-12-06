@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Image Scanner | AI ScamShield Pro</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        .url-scanner-container {
+            max-width: 750px;
+            margin: 70px auto;
+            padding: 35px;
+            background: linear-gradient(145deg, #101f3d, #071329);
+            border: 1px solid #168cff;
+            border-radius: 22px;
+            box-shadow: 0 15px 45px rgba(0, 140, 255, 0.2);
+            color: white;
+        }
+
+        .url-scanner-container h1 {
+            text-align: center;
+            color: #42caff;
+            font-size: 30px;
+        }
+
+        .url-description {
+            text-align: center;
+            color: #b7c9df;
+            margin-bottom: 30px;
+        }
+
+        .url-scan-button {
+            width: 100%;
+            padding: 15px;
+            margin-top: 18px;
+            border: none;
+            border-radius: 12px;
+            background: linear-gradient(90deg, #087cff, #00c6ff);
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .clear-button {
+            width: 100%;
+            padding: 13px;
+            margin-top: 12px;
+            border: 1px solid #ff647c;
+            border-radius: 12px;
+            background: rgba(255, 70, 100, 0.12);
+            color: #ff8295;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .clear-button:hover {
+            background: rgba(255, 70, 100, 0.25);
+        }
+
+        .url-result {
+            margin-top: 30px;
+            padding: 22px;
+            border-radius: 15px;
+            background: rgba(0, 150, 255, 0.1);
+            border: 1px solid #168cff;
+        }
+
+        .url-result h2 {
+            color: #42caff;
+        }
+
+        .url-score {
+            font-size: 25px;
+            font-weight: bold;
+            color: #42caff;
+        }
+
+        .url-back {
+            display: inline-block;
+            margin-top: 25px;
+            color: #42caff;
+            text-decoration: none;
+        }
+
+        .url-note {
+            color: #aabbd0;
+            font-size: 12px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="url-scanner-container">
+
+    <h1>🖼️ AI Image Scanner</h1>
+
+    <p class="url-description">
+        Detect whether an image may be AI-generated.
+    </p>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <p>{{ message }}</p>
+        {% endfor %}
+    {% endwith %}
+
+    <form method="POST"
+          action="{{ url_for('image_scanner') }}"
+          enctype="multipart/form-data"
+          id="imageForm">
+
+        <input
+            type="file"
+            name="image"
+            id="imageInput"
+            accept=".png,.jpg,.jpeg,.webp,.bmp"
+            required
+        >
+
+        <button type="submit" class="url-scan-button">
+            🛡️ Analyze Image
+        </button>
+
+        <button type="button"
+                class="clear-button"
+                onclick="clearImage()">
+            🗑️ Clear Image & Result
+        </button>
+
+    </form>
+
+    {% if result is not none %}
+
+    <div class="url-result" id="scanResult">
+
+        <h2>Image Scan Result</h2>
+
+        <h3>{{ result }}</h3>
+
+        <p class="url-score">
+            Model Confidence: {{ image_confidence }}%
+        </p>
+
+        <p>
+            <strong>Model Label:</strong>
+            {{ image_label }}
+        </p>
+
+    </div>
+
+    {% endif %}
+
+    <p class="url-note">
+        Note: Model confidence is an estimate, not proof
+        that an image is real or AI-generated.
+    </p>
+
+    <a href="{{ url_for('index') }}" class="url-back">
+        ← Back to Dashboard
+    </a>
+
+</div>
+
+<script>
+function clearImage() {
+
+    document.getElementById("imageForm").reset();
+
+    const result = document.getElementById("scanResult");
+
+    if (result) {
+        result.remove();
+    }
+}
+</script>
+
+</body>
+</html>

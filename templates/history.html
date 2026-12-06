@@ -1,0 +1,276 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scan History | AI ScamShield</title>
+
+    
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 30px 16px;
+            font-family: Arial, sans-serif;
+            background: #06162b;
+            color: #edf6ff;
+        }
+
+        .container {
+            max-width: 1050px;
+            margin: auto;
+        }
+
+        h1 {
+            color: #20d9f5;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+
+        a, button {
+            display: inline-block;
+            padding: 11px 16px;
+            border-radius: 8px;
+            border: 1px solid #147cb3;
+            background: #0d3152;
+            color: white;
+            text-decoration: none;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        a:hover, button:hover {
+            background: #14517d;
+        }
+
+        .clear {
+            background: #8b1d37;
+            border-color: #f04460;
+        }
+
+        .clear:hover {
+            background: #b42343;
+        }
+
+        .scan {
+            background: #0a2542;
+            border: 1px solid #14517d;
+            border-radius: 12px;
+            padding: 18px;
+            margin: 14px 0;
+            overflow-wrap: anywhere;
+        }
+
+        .type {
+            color: #20d9f5;
+            font-weight: bold;
+        }
+
+        .date {
+            color: #9bb9d8;
+            font-size: 13px;
+        }
+
+        .risk {
+            color: #ff6275;
+            font-weight: bold;
+        }
+
+        .safe {
+            color: #36e6b0;
+            font-weight: bold;
+        }
+
+        .empty {
+            padding: 30px;
+            border: 1px dashed #27709e;
+            border-radius: 12px;
+            text-align: center;
+            color: #bdd0e8;
+        }
+
+        pre {
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+            font-family: inherit;
+        }
+
+        details {
+            margin-top: 12px;
+        }
+
+        summary {
+            cursor: pointer;
+            color: #20d9f5;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 20px 12px;
+            }
+
+            .scan {
+                padding: 14px;
+            }
+        }
+        /* COMPACT ADVANCED 3D SCAN DETAILS */
+
+details {
+    margin-top: 12px;
+    padding: 0;
+    background: linear-gradient(135deg, #171027, #0b0a18);
+    border: 1px solid #7136a5;
+    border-radius: 10px;
+    box-shadow:
+        0 3px 0 #2d1050,
+        0 0 12px #9333ea35;
+    overflow: hidden;
+    transition: 0.3s ease;
+}
+
+details:hover {
+    border-color: #c084fc;
+    box-shadow: 0 4px 0 #2d1050, 0 0 18px #a855f766;
+}
+
+summary {
+    padding: 11px 14px;
+    color: #67e8f9 !important;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+    list-style-position: inside;
+}
+
+details[open] summary {
+    background: linear-gradient(90deg, #32145a, #171027);
+    color: #d8b4fe !important;
+    border-bottom: 1px solid #7136a5;
+}
+
+details pre {
+    margin: 10px;
+    padding: 10px !important;
+    background: #080713 !important;
+    border: 1px solid #49306b !important;
+    border-radius: 8px;
+    color: #c4b5fd !important;
+    font-size: 12px;
+    line-height: 1.5;
+}
+    </style>
+</head>
+
+<body>
+<div class="container">
+
+    <div class="topbar">
+        <div>
+            <h1>🛡️ Scan History</h1>
+            <p>
+                Welcome, {{ session.get('username', 'User') }}!
+                View your previous scans.
+            </p>
+        </div>
+
+        <a href="{{ url_for('index') }}">
+            ← Back to Dashboard
+        </a>
+    </div>
+
+    <div class="topbar">
+        <p>
+            Total saved scans:
+            <strong>{{ scans|length }}</strong>
+        </p>
+
+        {% if scans %}
+        <form method="POST"
+              action="{{ url_for('clear_history') }}"
+              onsubmit="return confirm('Delete all your scan history?');">
+
+            <button class="clear" type="submit">
+                Clear My History
+            </button>
+        </form>
+        {% endif %}
+    </div>
+
+    {% if scans %}
+
+        {% for scan in scans %}
+        <div class="scan">
+
+            <div class="topbar">
+                <span class="type">
+                    {% if scan['scan_type'] == 'image' %}
+                        🖼️ IMAGE SCAN
+                    {% else %}
+                        📩 MESSAGE SCAN
+                    {% endif %}
+                </span>
+
+                <span class="date">
+                    {{ scan['created_at'] }}
+                </span>
+            </div>
+
+            <p><strong>Input:</strong></p>
+            <pre>{{ scan['input_text'] or 'No input available' }}</pre>
+
+            <p>
+                <strong>Result:</strong>
+
+                <span class="{% if 'high risk' in (scan['result'] or '')|lower or 'suspicious' in (scan['result'] or '')|lower or 'ai-generated' in (scan['result'] or '')|lower %}risk{% else %}safe{% endif %}">
+                    {{ scan['result'] or 'No result available' }}
+                </span>
+            </p>
+
+            {% if scan['risk_score'] is not none %}
+            <p>
+                <strong>Risk Score:</strong>
+                {{ scan['risk_score'] }}/100
+            </p>
+            {% endif %}
+
+            {% if scan['details'] %}
+            <details>
+                <summary>View scan details</summary>
+                <pre>{{ scan['details'] }}</pre>
+            </details>
+            {% endif %}
+
+        </div>
+        {% endfor %}
+
+    {% else %}
+
+        <div class="empty">
+            <h2>No scan history yet</h2>
+            <p>
+                Scan a message or image.
+                Your results will appear here.
+            </p>
+
+            <a href="{{ url_for('index') }}">
+                Start Scanning
+            </a>
+        </div>
+
+    {% endif %}
+
+</div>
+</body>
+</html>

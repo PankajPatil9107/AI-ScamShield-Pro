@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>AI ScamShield Pro | Admin Dashboard</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --blue: #00c8ff;
+    --cyan: #55e5ff;
+    --bg: #050b18;
+    --panel: rgba(13, 31, 57, 0.85);
+    --text: #eaf6ff;
+    --muted: #91aecb;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background:
+        radial-gradient(circle at 10% 10%, #123d70 0%, transparent 35%),
+        radial-gradient(circle at 90% 90%, #063b58 0%, transparent 35%),
+        var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 30px 18px;
+    overflow-x: hidden;
+}
+
+/* Background Glow */
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+        linear-gradient(rgba(0, 190, 255, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 190, 255, 0.035) 1px, transparent 1px);
+    background-size: 45px 45px;
+    z-index: -1;
+}
+
+.container {
+    max-width: 1350px;
+    margin: auto;
+}
+
+/* Header */
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 28px;
+    background: linear-gradient(145deg, #17395f, #08172c);
+    border: 1px solid rgba(0, 200, 255, 0.45);
+    border-radius: 24px;
+    box-shadow:
+        0 20px 45px rgba(0, 0, 0, 0.4),
+        0 0 25px rgba(0, 174, 255, 0.13),
+        inset 0 1px rgba(255,255,255,0.08);
+    margin-bottom: 35px;
+    position: relative;
+    overflow: hidden;
+}
+
+.header::after {
+    content: "";
+    position: absolute;
+    width: 220px;
+    height: 220px;
+    right: -70px;
+    top: -110px;
+    background: rgba(0, 200, 255, 0.12);
+    filter: blur(35px);
+    border-radius: 50%;
+}
+
+.header h1 {
+    color: var(--cyan);
+    font-size: 30px;
+    text-shadow: 0 0 18px rgba(0, 200, 255, 0.5);
+}
+
+.header p {
+    color: var(--muted);
+    margin-top: 9px;
+    font-size: 14px;
+}
+
+.admin-badge {
+    padding: 13px 22px;
+    border-radius: 30px;
+    background: rgba(0, 190, 255, 0.13);
+    border: 1px solid var(--blue);
+    color: var(--cyan);
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    box-shadow: 0 0 20px rgba(0, 190, 255, 0.12);
+}
+
+/* Section Titles */
+
+.section-title {
+    color: var(--cyan);
+    margin: 35px 0 20px;
+    font-size: 21px;
+    letter-spacing: 0.5px;
+}
+
+/* Dashboard Cards */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 25px;
+    perspective: 1000px;
+}
+
+.card {
+    position: relative;
+    padding: 30px;
+    min-height: 175px;
+    background: linear-gradient(145deg, #173655, #09172b);
+    border: 1px solid rgba(0, 190, 255, 0.35);
+    border-radius: 22px;
+    box-shadow:
+        10px 12px 25px rgba(0, 0, 0, 0.4),
+        inset 1px 1px rgba(255,255,255,0.06),
+        0 0 20px rgba(0, 150, 255, 0.08);
+    transition: all 0.35s ease;
+    transform-style: preserve-3d;
+    overflow: hidden;
+}
+
+.card::before {
+    content: "";
+    position: absolute;
+    width: 130px;
+    height: 130px;
+    right: -45px;
+    top: -45px;
+    border-radius: 50%;
+    background: rgba(0, 190, 255, 0.12);
+    filter: blur(15px);
+}
+
+.card:hover {
+    transform: translateY(-9px) rotateX(4deg) rotateY(-3deg);
+    border-color: var(--cyan);
+    box-shadow:
+        0 22px 40px rgba(0, 0, 0, 0.45),
+        0 0 30px rgba(0, 190, 255, 0.2);
+}
+
+.card-icon {
+    font-size: 35px;
+    margin-bottom: 15px;
+    filter: drop-shadow(0 0 10px rgba(0, 200, 255, 0.5));
+}
+
+.card p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.number {
+    font-size: 38px;
+    font-weight: 800;
+    color: var(--cyan);
+    margin-top: 12px;
+    text-shadow: 0 0 18px rgba(0, 190, 255, 0.45);
+}
+
+/* Tables */
+
+.table-wrap {
+    background: linear-gradient(145deg, rgba(18, 43, 72, 0.96), rgba(7, 19, 36, 0.96));
+    border: 1px solid rgba(0, 180, 255, 0.3);
+    border-radius: 20px;
+    padding: 18px;
+    overflow-x: auto;
+    box-shadow:
+        0 15px 35px rgba(0, 0, 0, 0.35),
+        inset 0 1px rgba(255,255,255,0.04);
+    margin-bottom: 30px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 750px;
+}
+
+th {
+    color: var(--cyan);
+    background: rgba(0, 145, 255, 0.13);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.7px;
+}
+
+th, td {
+    padding: 16px 14px;
+    text-align: left;
+    border-bottom: 1px solid rgba(120, 170, 220, 0.13);
+}
+
+td {
+    color: #d8eaff;
+    font-size: 13px;
+}
+
+tbody tr {
+    transition: 0.25s;
+}
+
+tbody tr:hover {
+    background: rgba(0, 170, 255, 0.11);
+    transform: scale(1.002);
+}
+
+.role {
+    color: var(--cyan);
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+/* Buttons */
+
+.actions {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin: 35px 0;
+}
+
+.action-btn {
+    display: inline-block;
+    padding: 14px 23px;
+    border-radius: 12px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.back-btn {
+    color: white;
+    background: linear-gradient(110deg, #087cff, #00c6ff);
+    box-shadow: 0 7px 20px rgba(0, 140, 255, 0.25);
+}
+
+.logout-btn {
+    color: #ff9aaa;
+    border: 1px solid #ff647c;
+    background: rgba(255, 70, 100, 0.1);
+}
+
+.action-btn:hover {
+    transform: translateY(-5px);
+    filter: brightness(1.2);
+}
+
+/* Footer */
+
+.footer {
+    text-align: center;
+    color: #6685a5;
+    font-size: 12px;
+    margin-top: 40px;
+    padding: 22px;
+    border-top: 1px solid rgba(0, 180, 255, 0.12);
+}
+
+/* Mobile Responsive */
+
+@media(max-width: 600px) {
+
+    body {
+        padding: 15px 10px;
+    }
+
+    .header {
+        padding: 22px;
+    }
+
+    .header h1 {
+        font-size: 23px;
+    }
+
+    .admin-badge {
+        font-size: 11px;
+    }
+
+    .card {
+        padding: 24px;
+    }
+
+    .number {
+        font-size: 32px;
+    }
+
+    .section-title {
+        font-size: 18px;
+    }
+
+    .table-wrap {
+        padding: 12px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<header class="header">
+
+    <div>
+        <h1>🛡️ AI ScamShield Pro</h1>
+        <p>Advanced Cybersecurity Administration Center</p>
+    </div>
+
+    <div class="admin-badge">
+        ⚡ ADMIN CONTROL PANEL
+    </div>
+
+</header>
+
+<h2 class="section-title">📊 Dashboard Overview</h2>
+
+<div class="stats">
+
+    <div class="card">
+        <div class="card-icon">👥</div>
+        <p>Total Registered Users</p>
+        <div class="number">{{ total_users }}</div>
+    </div>
+
+    <div class="card">
+        <div class="card-icon">🛡️</div>
+        <p>Total Security Scans</p>
+        <div class="number">{{ total_scans }}</div>
+    </div>
+
+</div>
+
+<h2 class="section-title">👥 Registered Accounts</h2>
+
+<div class="table-wrap">
+
+<table>
+
+<thead>
+<tr>
+    <th>ID</th>
+    <th>Username</th>
+    <th>Email</th>
+    <th>Role</th>
+    <th>Message Scans</th>
+    <th>Image Scans</th>
+</tr>
+</thead>
+
+<tbody>
+
+{% for user in users %}
+
+<tr>
+    <td>{{ user.id }}</td>
+    <td>{{ user.username }}</td>
+    <td>{{ user.email or '-' }}</td>
+    <td class="role">{{ user.role }}</td>
+    <td>{{ user.message_scans }}</td>
+    <td>{{ user.image_scans }}</td>
+</tr>
+
+{% else %}
+
+<tr>
+    <td colspan="6">No accounts found.</td>
+</tr>
+
+{% endfor %}
+
+</tbody>
+</table>
+
+</div>
+
+<h2 class="section-title">🔍 Member Scan History</h2>
+
+<div class="table-wrap">
+
+<table>
+
+<thead>
+<tr>
+    <th>Scan ID</th>
+    <th>User ID</th>
+    <th>Username</th>
+    <th>Scan Type</th>
+    <th>Input</th>
+    <th>Result</th>
+    <th>Risk Score</th>
+    <th>Date</th>
+</tr>
+</thead>
+
+<tbody>
+
+{% for scan in scan_history %}
+
+<tr>
+    <td>{{ scan.id }}</td>
+    <td>{{ scan.user_id }}</td>
+    <td>{{ scan.username or '-' }}</td>
+    <td>{{ scan.scan_type }}</td>
+    <td>{{ scan.input_text or '-' }}</td>
+    <td>{{ scan.result or '-' }}</td>
+    <td>{{ scan.risk_score if scan.risk_score is not none else 0 }}</td>
+    <td>{{ scan.created_at or '-' }}</td>
+</tr>
+
+{% else %}
+
+<tr>
+    <td colspan="8">No scan history found.</td>
+</tr>
+
+{% endfor %}
+
+</tbody>
+</table>
+
+</div>
+
+<div class="actions">
+
+    <a href="{{ url_for('index') }}" class="action-btn back-btn">
+        ← Back to Dashboard
+    </a>
+
+    <a href="{{ url_for('logout') }}" class="action-btn logout-btn">
+        Logout ↗
+    </a>
+
+</div>
+
+<footer class="footer">
+    AI ScamShield Pro | Cybersecurity Administration Center
+</footer>
+
+</div>
+
+</body>
+</html>

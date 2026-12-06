@@ -1,0 +1,157 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI ScamShield - Demo Payment</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #e0f7fa, #f3e5f5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .payment-card {
+            width: 100%;
+            max-width: 440px;
+            background: white;
+            padding: 32px;
+            border-radius: 20px;
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.12);
+            text-align: center;
+        }
+
+        .logo {
+            font-size: 38px;
+            margin-bottom: 10px;
+        }
+
+        h1 {
+            color: #153b50;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: #64748b;
+            margin-bottom: 24px;
+        }
+
+        .demo-notice {
+            background: #fff7d6;
+            color: #815b00;
+            border: 1px solid #f5d76e;
+            padding: 13px;
+            border-radius: 10px;
+            font-size: 13px;
+            line-height: 1.6;
+            margin-bottom: 22px;
+        }
+
+        .amount {
+            font-size: 38px;
+            font-weight: bold;
+            color: #087f8c;
+            margin: 20px 0;
+        }
+
+        .plan-name {
+            color: #334155;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        button {
+            width: 100%;
+            border: none;
+            padding: 14px;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 12px;
+        }
+
+        .success-btn {
+            background: #087f8c;
+            color: white;
+        }
+
+        .success-btn:hover {
+            background: #066873;
+        }
+
+        .fail-btn {
+            background: #f1f5f9;
+            color: #334155;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 22px;
+            color: #087f8c;
+            text-decoration: none;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="payment-card">
+        <div class="logo">🛡️</div>
+
+        <h1>AI ScamShield</h1>
+        <p class="subtitle">Demo Payment Gateway</p>
+
+        <div class="demo-notice">
+            <strong>COLLEGE PROJECT DEMO ONLY</strong><br>
+            No real payment will be made.
+            No money will be deducted.
+        </div>
+
+        <div class="plan-name">{{ plan_name }}</div>
+        <div class="amount">₹{{ amount }}</div>
+
+        <p>Choose a demo result below.</p>
+
+        <form action="{{ url_for('process_demo_payment') }}"
+              method="POST">
+            <input type="hidden" name="payment_result"
+                   value="success">
+
+            <button type="submit" class="success-btn">
+                ✓ Simulate Successful Payment
+            </button>
+        </form>
+
+        <form action="{{ url_for('process_demo_payment') }}"
+              method="POST">
+            <input type="hidden" name="payment_result"
+                   value="failed">
+
+            <button type="submit" class="fail-btn">
+                ✕ Simulate Failed Payment
+            </button>
+        </form>
+
+        <a class="back-link"
+           href="{{ url_for('subscription') }}">
+            ← Back to Subscription
+        </a>
+    </div>
+</body>
+</html>
+```

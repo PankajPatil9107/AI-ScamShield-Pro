@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Message Scanner | AI ScamShield Pro</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        .url-scanner-container {
+            max-width: 750px;
+            margin: 70px auto;
+            padding: 35px;
+            background: linear-gradient(145deg, #101f3d, #071329);
+            border: 1px solid #168cff;
+            border-radius: 22px;
+            box-shadow: 0 15px 45px rgba(0, 140, 255, 0.2);
+            color: white;
+        }
+
+        .url-scanner-container h1 {
+            text-align: center;
+            color: #42caff;
+            font-size: 30px;
+        }
+
+        .url-description {
+            text-align: center;
+            color: #b7c9df;
+            margin-bottom: 30px;
+        }
+
+        .url-input {
+            width: 100%;
+            min-height: 150px;
+            padding: 16px;
+            border-radius: 12px;
+            border: 1px solid #168cff;
+            background: #071329;
+            color: white;
+            font-size: 15px;
+            box-sizing: border-box;
+            outline: none;
+            resize: vertical;
+        }
+
+        .url-scan-button {
+            width: 100%;
+            padding: 15px;
+            margin-top: 18px;
+            border: none;
+            border-radius: 12px;
+            background: linear-gradient(90deg, #087cff, #00c6ff);
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .clear-button {
+            width: 100%;
+            padding: 13px;
+            margin-top: 12px;
+            border: 1px solid #ff647c;
+            border-radius: 12px;
+            background: rgba(255, 70, 100, 0.12);
+            color: #ff8295;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .clear-button:hover {
+            background: rgba(255, 70, 100, 0.25);
+        }
+
+        .url-result {
+            margin-top: 30px;
+            padding: 22px;
+            border-radius: 15px;
+            background: rgba(0, 150, 255, 0.1);
+            border: 1px solid #168cff;
+        }
+
+        .url-result h2 {
+            color: #42caff;
+        }
+
+        .url-result li {
+            margin: 10px 0;
+            color: #d6e6f7;
+        }
+
+        .url-score {
+            font-size: 28px;
+            font-weight: bold;
+            color: #42caff;
+        }
+
+        .url-back {
+            display: inline-block;
+            margin-top: 25px;
+            color: #42caff;
+            text-decoration: none;
+        }
+
+        .url-note {
+            color: #aabbd0;
+            font-size: 12px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="url-scanner-container">
+
+    <h1>💬 Message Scam Scanner</h1>
+
+    <p class="url-description">
+        Analyze suspicious SMS, emails and messages.
+    </p>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <p>{{ message }}</p>
+        {% endfor %}
+    {% endwith %}
+
+    <form method="POST"
+          action="{{ url_for('message_scanner') }}">
+
+        <textarea
+            id="messageInput"
+            name="message"
+            class="url-input"
+            placeholder="Paste your suspicious message here..."
+            required>{{ scanned_message }}</textarea>
+
+        <button type="submit" class="url-scan-button">
+            🛡️ Scan Message
+        </button>
+
+        <button type="button"
+                class="clear-button"
+                onclick="clearMessage()">
+            🗑️ Clear Message & Result
+        </button>
+
+    </form>
+
+    {% if result is not none %}
+
+    <div class="url-result" id="scanResult">
+
+        <h2>Scan Result</h2>
+
+        <p class="url-score">
+            Risk Score: {{ score }}/100
+        </p>
+
+        <h3>{{ result }}</h3>
+
+        <h3>Analysis Details</h3>
+
+        <ul>
+            {% for item in details %}
+                <li>{{ item }}</li>
+            {% endfor %}
+        </ul>
+
+    </div>
+
+    {% endif %}
+
+    <p class="url-note">
+        Note: This scanner uses basic keyword-based screening.
+        A low score does not guarantee that a message is safe.
+    </p>
+
+    <a href="{{ url_for('index') }}" class="url-back">
+        ← Back to Dashboard
+    </a>
+
+</div>
+
+<script>
+function clearMessage() {
+
+    document.getElementById("messageInput").value = "";
+
+    const result = document.getElementById("scanResult");
+
+    if (result) {
+        result.remove();
+    }
+
+    document.getElementById("messageInput").focus();
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QR Scanner | AI ScamShield Pro</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        .qr-scanner-container {
+            max-width: 750px;
+            margin: 70px auto;
+            padding: 35px;
+            background: linear-gradient(145deg, #101f3d, #071329);
+            border: 1px solid #168cff;
+            border-radius: 22px;
+            box-shadow: 0 15px 45px rgba(0, 140, 255, 0.2);
+            color: white;
+        }
+
+        .qr-scanner-container h1 {
+            text-align: center;
+            color: #42caff;
+            font-size: 30px;
+        }
+
+        .qr-description {
+            text-align: center;
+            color: #b7c9df;
+            margin-bottom: 30px;
+        }
+
+        .qr-upload-box {
+            padding: 30px;
+            border: 2px dashed #168cff;
+            border-radius: 15px;
+            text-align: center;
+            background: rgba(0, 140, 255, 0.06);
+        }
+
+        .qr-upload-box label {
+            display: block;
+            color: #42caff;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .qr-file-input {
+            width: 100%;
+            color: white;
+            padding: 12px;
+            box-sizing: border-box;
+        }
+
+        .qr-preview {
+            display: none;
+            max-width: 250px;
+            max-height: 250px;
+            margin: 20px auto 0;
+            border-radius: 12px;
+            border: 2px solid #168cff;
+        }
+
+        .qr-scan-button {
+            width: 100%;
+            padding: 15px;
+            margin-top: 18px;
+            border: none;
+            border-radius: 12px;
+            background: linear-gradient(90deg, #087cff, #00c6ff);
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .qr-scan-button:hover {
+            opacity: 0.9;
+        }
+
+        .qr-clear-button {
+            width: 100%;
+            padding: 13px;
+            margin-top: 12px;
+            border: 1px solid #ff647c;
+            border-radius: 12px;
+            background: rgba(255, 70, 100, 0.12);
+            color: #ff8295;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .qr-result {
+            margin-top: 30px;
+            padding: 22px;
+            border-radius: 15px;
+            background: rgba(0, 150, 255, 0.1);
+            border: 1px solid #168cff;
+            overflow-wrap: anywhere;
+        }
+
+        .qr-result h2 {
+            color: #42caff;
+        }
+
+        .qr-result li {
+            margin: 10px 0;
+            color: #d6e6f7;
+        }
+
+        .qr-score {
+            font-size: 28px;
+            font-weight: bold;
+            color: #42caff;
+        }
+
+        .qr-back {
+            display: inline-block;
+            margin-top: 25px;
+            color: #42caff;
+            text-decoration: none;
+        }
+
+        .qr-note {
+            color: #aabbd0;
+            font-size: 12px;
+            margin-top: 20px;
+        }
+
+        .qr-extracted {
+            padding: 12px;
+            background: #071329;
+            border-radius: 10px;
+            color: #d6e6f7;
+            overflow-wrap: anywhere;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="qr-scanner-container">
+
+    <h1>📱 AI QR Code Scanner</h1>
+
+    <p class="qr-description">
+        Scan QR codes and detect suspicious links and possible phishing threats.
+    </p>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <p>{{ message }}</p>
+        {% endfor %}
+    {% endwith %}
+
+    <form method="POST"
+          action="{{ url_for('qr_scanner') }}"
+          enctype="multipart/form-data"
+          id="qrForm">
+
+        <div class="qr-upload-box">
+
+            <label for="qrImage">
+                📷 Upload QR Code Image
+            </label>
+
+            <input
+                type="file"
+                name="qr_image"
+                id="qrImage"
+                class="qr-file-input"
+                accept=".png,.jpg,.jpeg,.webp,.bmp"
+                required
+            >
+
+            <img id="qrPreview" class="qr-preview" alt="QR Preview">
+
+        </div>
+
+        <button type="submit" class="qr-scan-button">
+            🛡️ Scan QR Code
+        </button>
+
+        <button type="button"
+                class="qr-clear-button"
+                onclick="clearQR()">
+            🗑️ Clear QR & Result
+        </button>
+
+    </form>
+
+    {% if result is not none %}
+
+    <div class="qr-result" id="qrResult">
+
+        <h2>QR Scan Result</h2>
+
+        <h3>{{ result }}</h3>
+
+        <p><strong>Extracted Content:</strong></p>
+
+        <div class="qr-extracted">
+            {{ qr_data }}
+        </div>
+        {% if upi_info %}
+<div class="qr-result">
+    <h2>💳 UPI Payment Details</h2>
+
+    <p><strong>UPI ID:</strong> {{ upi_info.upi_id or 'Not Available' }}</p>
+
+    <p><strong>Receiver Name:</strong> {{ upi_info.receiver_name or 'Not Available' }}</p>
+
+    <p><strong>Amount:</strong>
+        {% if upi_info.amount %}
+            ₹{{ upi_info.amount }}
+        {% else %}
+            Not Fixed
+        {% endif %}
+    </p>
+
+    <p><strong>Currency:</strong> {{ upi_info.currency or 'Not Available' }}</p>
+
+    <p class="qr-note">
+        ⚠️ Verify the receiver and amount independently before making payment.
+    </p>
+</div>
+{% endif %}
+{% if phone_info %}
+<div class="qr-result">
+    <h2>📞 Phone Number QR Details</h2>
+
+    <p><strong>Phone Number:</strong> {{ phone_info.phone }}</p>
+
+    <p><strong>Country:</strong> {{ phone_info.country }}</p>
+
+    <p><strong>Status:</strong> {{ phone_info.result }}</p>
+
+    <p><strong>Risk Score:</strong> {{ phone_info.score }}/100</p>
+
+    <ul>
+        {% for item in phone_info.details %}
+            <li>{{ item }}</li>
+        {% endfor %}
+    </ul>
+</div>
+{% endif %}
+
+        <p class="qr-score">
+            Risk Score: {{ score }}/100
+        </p>
+
+        <h3>Analysis Details</h3>
+
+        <ul>
+            {% for item in details %}
+                <li>{{ item }}</li>
+            {% endfor %}
+        </ul>
+
+    </div>
+
+    {% endif %}
+
+    <p class="qr-note">
+        Note: QR scanning checks decoded content and URL patterns.
+        It cannot guarantee that a destination is safe.
+        Never enter banking credentials or OTPs on an unverified website.
+    </p>
+
+    <a href="{{ url_for('index') }}" class="qr-back">
+        ← Back to Dashboard
+    </a>
+
+</div>
+
+<script>
+const qrInput = document.getElementById("qrImage");
+const qrPreview = document.getElementById("qrPreview");
+
+qrInput.addEventListener("change", function() {
+
+    const file = this.files[0];
+
+    if (file) {
+        qrPreview.src = URL.createObjectURL(file);
+        qrPreview.style.display = "block";
+    } else {
+        qrPreview.style.display = "none";
+    }
+});
+
+function clearQR() {
+
+    qrInput.value = "";
+    qrPreview.src = "";
+    qrPreview.style.display = "none";
+
+    const result = document.getElementById("qrResult");
+
+    if (result) {
+        result.remove();
+    }
+}
+</script>
+
+</body>
+</html>

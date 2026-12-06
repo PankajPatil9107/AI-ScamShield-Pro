@@ -1,0 +1,420 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI ScamShield | Home</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 90px;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #120A24;
+            color: #F5F0FF;
+        }
+
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            padding: 20px 5%;
+            background: #1B1033;
+            border-bottom: 1px solid #392052;
+        }
+
+        .brand {
+            color: #C084FC;
+            font-size: 24px;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 22px;
+        }
+
+        .nav-links a {
+            color: #E9D5FF;
+            text-decoration: none;
+            font-weight: bold;
+            padding: 8px 0;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #C084FC;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        .hero {
+            min-height: 75vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 65px 15px;
+        }
+
+        .hero h1 {
+            font-size: clamp(35px, 6vw, 58px);
+            margin-bottom: 15px;
+        }
+
+        .hero h1 span,
+        .section-heading span {
+            color: #C084FC;
+        }
+
+        .hero p {
+            max-width: 700px;
+            color: #C4B5D9;
+            font-size: 18px;
+            line-height: 1.8;
+        }
+
+        .hero-button {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 14px 24px;
+            border-radius: 9px;
+            background: #7C3AED;
+            color: #FFFFFF;
+            font-weight: bold;
+            text-decoration: none;
+            transition: background 0.3s, transform 0.3s;
+        }
+
+        .hero-button:hover {
+            background: #6D28D9;
+        }
+
+        .info-section {
+            padding: 65px 0;
+            border-top: 1px solid #392052;
+            scroll-margin-top: 85px;
+        }
+
+        .section-heading {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 35px;
+        }
+
+        .section-heading h2 {
+            font-size: clamp(28px, 4vw, 38px);
+        }
+
+        .section-heading p {
+            color: #C4B5D9;
+            line-height: 1.8;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            padding: 25px;
+            background: #211438;
+            border: 1px solid #493064;
+            border-radius: 16px;
+            transition: transform 0.3s, border-color 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: #C084FC;
+        }
+
+        .card .icon {
+            font-size: 35px;
+        }
+
+        .card h3 {
+            color: #F5F0FF;
+        }
+
+        .card p {
+            color: #C4B5D9;
+            line-height: 1.7;
+            overflow-wrap: anywhere;
+        }
+
+        .card a {
+            color: #C084FC;
+            text-decoration: none;
+        }
+
+        .card a:hover {
+            color: #E9D5FF;
+        }
+
+        footer {
+            padding: 25px;
+            text-align: center;
+            color: #C4B5D9;
+            background: #1B1033;
+            border-top: 1px solid #392052;
+        }
+
+        @media (max-width: 600px) {
+            nav {
+                flex-direction: column;
+            }
+
+            .nav-links {
+                justify-content: center;
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+    <nav>
+        <a class="brand" href="{{ url_for('home') }}">
+            🛡️ AI ScamShield
+        </a>
+
+        <div class="nav-links">
+            <a href="{{ url_for('home') }}">Home</a>
+            <a href="#about">About</a>
+            <a href="#features">Features</a>
+            <a href="#contact">Contact</a>
+            <a href="{{ url_for('login') }}">Login</a>
+            <a href="{{ url_for('register') }}">Register</a>
+            <a href="{{ url_for('admin_password') }}">Admin Dashboard</a>
+        </div>
+    </nav>
+
+    <!-- HOME -->
+    <section class="hero container" id="home">
+        <h1>
+            Stay One Step Ahead of
+            <span>Online Scams.</span>
+        </h1>
+
+        <p>
+            AI ScamShield helps users check suspicious messages
+            and analyze images that may be AI-generated.
+            Stay alert and make safer decisions online.
+        </p>
+
+        <a class="hero-button" href="{{ url_for('login') }}">
+            Get Started →
+        </a>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="info-section container" id="about">
+        <div class="section-heading">
+            <h2>About <span>AI ScamShield</span></h2>
+
+            <p>
+                AI ScamShield is an AIML mini project designed
+                to improve awareness about online scams and
+                digital safety. It checks messages for configured
+                scam warning words and uses an AI image model
+                to predict whether an image may be AI-generated.
+            </p>
+        </div>
+
+        <div class="cards">
+            <div class="card">
+                <div class="icon">🎯</div>
+                <h3>Project Aim</h3>
+                <p>
+                    To help users identify possible scam warning
+                    signs and make safer decisions online.
+                </p>
+            </div>
+
+            <div class="card">
+                <div class="icon">🛡️</div>
+                <h3>Our Mission</h3>
+                <p>
+                    To promote digital awareness and encourage
+                    safe internet usage.
+                </p>
+            </div>
+
+            <div class="card">
+                <div class="icon">🤖</div>
+                <h3>AI Technology</h3>
+                <p>
+                    The project combines keyword-based message
+                    checking with AI image classification.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section class="info-section container" id="features">
+        <div class="section-heading">
+            <h2>Our <span>Features</span></h2>
+
+            <p>
+                Explore the main tools available in AI ScamShield.
+            </p>
+        </div>
+
+        <div class="cards">
+            <div class="card">
+                <div class="icon">💬</div>
+                <h3>Message Scam Scanner</h3>
+                <p>
+                    Checks messages for configured scam keywords
+                    and common warning signs.
+                </p>
+            </div>
+
+            <div class="card">
+                <div class="icon">🖼️</div>
+                <h3>AI Image Detector</h3>
+                <p>
+                    Displays an AI image model's predicted label
+                    and confidence for an uploaded image.
+                </p>
+            </div>
+
+            <div class="card">
+                <div class="icon">📊</div>
+                <h3>Dashboard Statistics</h3>
+                <p>
+                    Shows total scans, message scans, image scans
+                    and high-risk alerts.
+                </p>
+            </div>
+
+            <div class="card">
+                <div class="icon">📋</div>
+                <h3>Scan History</h3>
+                <p>
+                    Logged-in users can review their previous
+                    scan records.
+                </p>
+            </div>
+
+            <div class="card">
+                <div class="icon">🔐</div>
+                <h3>User Authentication</h3>
+                <p>
+                    Registration and login allow users to access
+                    their dashboard.
+                </p>
+            </div>
+
+            <div class="card">
+                <div class="icon">📱</div>
+                <h3>Easy Interface</h3>
+                <p>
+                    A simple dashboard makes the scanning tools
+                    convenient to use.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="info-section container" id="contact">
+        <div class="section-heading">
+            <h2>Contact <span>Us</span></h2>
+            <p>
+                AI ScamShield — AIML Mini Project.
+                Project team and college information.
+            </p>
+        </div>
+
+        <div class="cards">
+
+            <!-- College -->
+            <div class="card">
+                <div class="icon">🎓</div>
+                <h3>College</h3>
+                <p>
+                    Vidya Samvardhak Mandal’s Somashekhar R.
+                    Kothiwale Institute of Technology, Nipani
+                </p>
+            </div>
+
+            <!-- Group Members -->
+            <div class="card">
+                <div class="icon">👥</div>
+                <h3>Group Members</h3>
+                <p>
+                    PANKAJ PATIL<br>
+                    SANDEEP PATIL<br>
+                    SANIKA CHAVAN<br>
+                    SRUSHTI BADAKAR
+                </p>
+            </div>
+
+            <!-- Project Guide -->
+            <div class="card">
+                <div class="icon">👨‍🏫</div>
+                <h3>Project Guide</h3>
+                <p>PROF. VIDYASHRI B</p>
+            </div>
+
+            <!-- HOD -->
+            <div class="card">
+                <div class="icon">🏅</div>
+                <h3>Head of Department (HOD)</h3>
+                <p>PROF. ANUP GANJI</p>
+            </div>
+
+            <!-- Email -->
+            <div class="card">
+                <div class="icon">📧</div>
+                <h3>Email Address</h3>
+                <p>
+                    <a href="mailto:VSMSRKIT12@gmail.com">
+                        VSMSRKIT12@gmail.com
+                    </a>
+                </p>
+            </div>
+
+            <!-- Location -->
+            <div class="card">
+                <div class="icon">📍</div>
+                <h3>Location</h3>
+                <p>Shripewadi, Karnataka, India</p>
+            </div>
+
+        </div>
+    </section>
+
+    <footer>
+        AI ScamShield · AIML Mini Project · Think Smart. Browse Safe.
+    </footer>
+
+</body>
+</html>

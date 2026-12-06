@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>PDF Scam Scanner | AI ScamShield Pro</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #061426, #102c50);
+            color: white;
+            min-height: 100vh;
+            padding: 30px 15px;
+        }
+
+        .scanner-container {
+            max-width: 750px;
+            margin: 45px auto;
+            padding: 35px;
+            background: rgba(15, 35, 65, 0.95);
+            border: 1px solid #244b78;
+            border-radius: 18px;
+            box-shadow: 0 10px 35px rgba(0, 0, 0, 0.35);
+        }
+
+        .scanner-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .scanner-icon {
+            font-size: 55px;
+            margin-bottom: 12px;
+        }
+
+        h1 {
+            color: #55baff;
+            margin-bottom: 12px;
+        }
+
+        .description {
+            color: #bdcde0;
+            line-height: 1.6;
+        }
+
+        .upload-box {
+            border: 2px dashed #398bd2;
+            border-radius: 14px;
+            padding: 35px 20px;
+            text-align: center;
+            margin: 25px 0;
+            background: rgba(24, 67, 110, 0.25);
+        }
+
+        .upload-box input {
+            margin-top: 20px;
+            max-width: 100%;
+            color: white;
+        }
+
+        .file-name {
+            margin-top: 15px;
+            color: #65c6ff;
+            overflow-wrap: anywhere;
+        }
+
+        .button {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 9px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 12px;
+        }
+
+        .scan-button {
+            color: white;
+            background: linear-gradient(90deg, #0879d1, #19a9f5);
+        }
+
+        .clear-button {
+            color: white;
+            background: #b83240;
+        }
+
+        .result-box {
+            margin-top: 30px;
+            padding: 22px;
+            background: #102b4b;
+            border: 1px solid #3475ad;
+            border-radius: 12px;
+        }
+
+        .result-box h2 {
+            color: #62c4ff;
+            margin-bottom: 18px;
+        }
+
+        .result-box p {
+            margin: 12px 0;
+            line-height: 1.6;
+            overflow-wrap: anywhere;
+        }
+
+        .risk-score {
+            font-size: 25px;
+            font-weight: bold;
+            color: #ffbd59;
+        }
+
+        .details-list {
+            padding-left: 22px;
+            margin-top: 12px;
+        }
+
+        .details-list li {
+            margin: 10px 0;
+            color: #d6e4f3;
+            line-height: 1.5;
+        }
+
+        .back-button {
+            display: block;
+            text-align: center;
+            margin-top: 25px;
+            padding: 13px;
+            background: #183e68;
+            color: white;
+            text-decoration: none;
+            border-radius: 9px;
+        }
+
+        .flash-message {
+            background: #7d2630;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+
+        @media (max-width: 600px) {
+            .scanner-container {
+                padding: 22px 16px;
+                margin: 20px auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="scanner-container">
+
+    <div class="scanner-header">
+        <div class="scanner-icon">📄</div>
+
+        <h1>PDF Scam Scanner</h1>
+
+        <p class="description">
+            Upload a PDF document to check for suspicious
+            messages, scam keywords and possible fraud warnings.
+        </p>
+    </div>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <div class="flash-message">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endwith %}
+
+    <form method="POST"
+          action="{{ url_for('pdf_scanner') }}"
+          enctype="multipart/form-data">
+
+        <div class="upload-box">
+            <h3>📁 Upload Your PDF</h3>
+
+            <p style="margin-top: 10px; color: #bdcde0;">
+                Select a PDF file from your device.
+            </p>
+
+            <input
+                type="file"
+                name="pdf_file"
+                id="pdfFile"
+                accept=".pdf,application/pdf"
+                required
+            >
+
+            <div class="file-name" id="fileName"></div>
+        </div>
+
+        <button type="submit" class="button scan-button">
+            🔍 Scan PDF Now
+        </button>
+
+        <button type="button"
+        class="button clear-button"
+        onclick="clearPDFForm()">
+    Clear
+</button>
+
+    </form>
+
+    {% if result %}
+
+    <div class="result-box">
+
+        <h2>📊 PDF Analysis Result</h2>
+
+        <p>
+            <strong>File:</strong> {{ pdf_filename }}
+        </p>
+
+        <p>
+            <strong>Result:</strong> {{ result }}
+        </p>
+
+        {% if score is not none %}
+        <p class="risk-score">
+            Risk Score: {{ score }}/100
+        </p>
+        {% endif %}
+
+        <h3 style="margin-top: 22px; color: #62c4ff;">
+            Analysis Details
+        </h3>
+
+        <ul class="details-list">
+            {% for detail in details %}
+                <li>{{ detail }}</li>
+            {% endfor %}
+        </ul>
+
+    </div>
+
+    {% endif %}
+
+    <a href="{{ url_for('index') }}" class="back-button">
+        ← Back to Dashboard
+    </a>
+
+</div>
+
+<script>
+    const pdfInput = document.getElementById("pdfFile");
+    const fileName = document.getElementById("fileName");
+
+    pdfInput.addEventListener("change", function () {
+        if (this.files.length > 0) {
+            fileName.textContent = "Selected: " + this.files[0].name;
+        } else {
+            fileName.textContent = "";
+        }
+    });
+
+    function clearPDFForm() {
+    pdfInput.value = "";
+    fileName.textContent = "";
+
+    const resultBox = document.querySelector(".result-box");
+
+    if (resultBox) {
+        resultBox.style.display = "none";
+    }
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register | AI ScamShield</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="register-page">
+
+    <div class="register-container">
+
+        <div class="register-shield">🛡️</div>
+
+        <h1>Create <span>Account</span></h1>
+
+        <p class="register-subtitle">
+            Join AI ScamShield and stay protected.
+        </p>
+
+        {% if error %}
+            <p class="register-error">{{ error }}</p>
+        {% endif %}
+
+        {% with messages = get_flashed_messages() %}
+            {% for message in messages %}
+                <p class="register-error">{{ message }}</p>
+            {% endfor %}
+        {% endwith %}
+
+        <form method="POST" action="{{ url_for('register') }}">
+
+            <label for="username">Username</label>
+            <div class="register-input">
+                <span>👤</span>
+                <input
+                    type="text"
+                    id="username"
+                    name="username"
+                    placeholder="Choose a username"
+                    autocomplete="username"
+                    minlength="3"
+                    required>
+            </div>
+
+            <label for="email">Email Address</label>
+            <div class="register-input">
+                <span>✉</span>
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="Enter your email"
+                    autocomplete="email"
+                    required>
+            </div>
+
+            <label for="password">Password</label>
+            <div class="register-input">
+                <span>🔒</span>
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    placeholder="Create a password"
+                    autocomplete="new-password"
+                    minlength="8"
+                    required>
+            </div>
+
+            <button type="submit" class="register-button">
+                Create Account <span>➜</span>
+            </button>
+
+        </form>
+
+        <div class="register-divider">SECURE REGISTRATION</div>
+
+        <p class="register-login">
+            Already have an account?
+            <a href="{{ url_for('login') }}">Login here</a>
+        </p>
+
+        <p class="register-security">
+            🔐 Your security starts here.
+        </p>
+
+    </div>
+
+</body>
+</html>

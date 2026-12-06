@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Phone Risk Checker | AI ScamShield Pro</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        .phone-scanner-container {
+            max-width: 750px;
+            margin: 70px auto;
+            padding: 35px;
+            background: linear-gradient(145deg, #101f3d, #071329);
+            border: 1px solid #168cff;
+            border-radius: 22px;
+            box-shadow: 0 15px 45px rgba(0, 140, 255, 0.2);
+            color: white;
+        }
+
+        .phone-scanner-container h1 {
+            text-align: center;
+            color: #42caff;
+            font-size: 30px;
+        }
+
+        .phone-description {
+            text-align: center;
+            color: #b7c9df;
+            margin-bottom: 30px;
+        }
+
+        .phone-input-box {
+            padding: 30px;
+            border: 2px dashed #168cff;
+            border-radius: 15px;
+            text-align: center;
+            background: rgba(0, 140, 255, 0.06);
+        }
+
+        .phone-input-box label {
+            display: block;
+            color: #42caff;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .phone-input {
+            width: 100%;
+            padding: 15px;
+            box-sizing: border-box;
+            border: 1px solid #168cff;
+            border-radius: 10px;
+            background: #071329;
+            color: white;
+            font-size: 16px;
+        }
+
+        .phone-scan-button {
+            width: 100%;
+            padding: 15px;
+            margin-top: 18px;
+            border: none;
+            border-radius: 12px;
+            background: linear-gradient(90deg, #087cff, #00c6ff);
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .phone-scan-button:hover {
+            opacity: 0.9;
+        }
+
+        .phone-clear-button {
+            width: 100%;
+            padding: 13px;
+            margin-top: 12px;
+            border: 1px solid #ff647c;
+            border-radius: 12px;
+            background: rgba(255, 70, 100, 0.12);
+            color: #ff8295;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .phone-result {
+            margin-top: 30px;
+            padding: 22px;
+            border-radius: 15px;
+            background: rgba(0, 150, 255, 0.1);
+            border: 1px solid #168cff;
+            overflow-wrap: anywhere;
+        }
+
+        .phone-result h2 {
+            color: #42caff;
+        }
+
+        .phone-result li {
+            margin: 10px 0;
+            color: #d6e6f7;
+        }
+
+        .phone-result p {
+            color: #d6e6f7;
+        }
+
+        .phone-back {
+            display: inline-block;
+            margin-top: 25px;
+            color: #42caff;
+            text-decoration: none;
+        }
+
+        .phone-note {
+            color: #aabbd0;
+            font-size: 12px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="phone-scanner-container">
+
+    <h1>📱 AI Phone Risk Checker</h1>
+
+    <p class="phone-description">
+        Analyze phone number format, country information,
+        number type and available carrier details.
+    </p>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <p>{{ message }}</p>
+        {% endfor %}
+    {% endwith %}
+
+    <form method="POST"
+          action="{{ url_for('phone_risk_checker') }}"
+          id="phoneForm">
+
+        <div class="phone-input-box">
+
+            <label for="phoneNumber">
+                📞 Enter Phone Number
+            </label>
+
+            <input
+                type="tel"
+                name="phone_number"
+                id="phoneNumber"
+                class="phone-input"
+                placeholder="+91XXXXXXXXXX"
+                value="{{ phone_number }}"
+                required
+            >
+
+        </div>
+
+        <button type="submit" class="phone-scan-button">
+            🛡️ Analyze Phone Number
+        </button>
+
+        <button type="button"
+                class="phone-clear-button"
+                onclick="clearPhone()">
+            🗑️ Clear Number & Result
+        </button>
+
+    </form>
+
+    {% if result is not none %}
+
+    <div class="phone-result" id="phoneResult">
+
+        <h2>📊 Phone Analysis Result</h2>
+
+        <h3>{{ result }}</h3>
+
+        <p>
+            <strong>Phone Number:</strong>
+            {{ phone_number }}
+        </p>
+
+        <p>
+            <strong>Country / Region:</strong>
+            {{ country or 'Not Available' }}
+        </p>
+
+        <p>
+            <strong>Number Type:</strong>
+            {{ number_type_name or 'Not Available' }}
+        </p>
+
+        <p>
+            <strong>Carrier Information:</strong>
+            {{ carrier_name or 'Not Available' }}
+        </p>
+
+        <h3>Analysis Details</h3>
+
+        <ul>
+            {% for item in details %}
+                <li>{{ item }}</li>
+            {% endfor %}
+        </ul>
+
+    </div>
+
+    {% endif %}
+
+    <p class="phone-note">
+        Note: Number validation does not confirm ownership,
+        current SIM operator or fraud history. Carrier information
+        may be unavailable or outdated. Always verify suspicious
+        calls independently.
+    </p>
+
+    <a href="{{ url_for('index') }}" class="phone-back">
+        ← Back to Dashboard
+    </a>
+
+</div>
+
+<script>
+function clearPhone() {
+
+    document.getElementById("phoneNumber").value = "";
+
+    const result = document.getElementById("phoneResult");
+
+    if (result) {
+        result.remove();
+    }
+}
+</script>
+
+</body>
+</html>

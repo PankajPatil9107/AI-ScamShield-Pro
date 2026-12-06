@@ -1,0 +1,180 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Image Detector | ScamShield</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            padding: 25px 15px;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #080f1f, #164e63);
+            color: white;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 650px;
+            margin: 35px auto;
+            padding: 30px;
+            background: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 20px;
+            box-shadow: 0 15px 45px #0005;
+        }
+
+        .icon {
+            text-align: center;
+            font-size: 55px;
+        }
+
+        h1 {
+            color: #67e8f9;
+            text-align: center;
+        }
+
+        .subtitle {
+            color: #cbd5e1;
+            text-align: center;
+            line-height: 1.7;
+        }
+
+        .upload-box {
+            margin-top: 25px;
+            padding: 25px 15px;
+            border: 2px dashed #22d3ee;
+            border-radius: 15px;
+            background: #0f172a;
+            text-align: center;
+        }
+
+        input[type="file"] {
+            display: block;
+            width: 100%;
+            margin-top: 20px;
+            color: #cbd5e1;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 22px;
+            padding: 14px;
+            border: none;
+            border-radius: 10px;
+            background: #0891b2;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #0e7490;
+        }
+
+        .back {
+            display: block;
+            margin-top: 20px;
+            text-align: center;
+            color: #67e8f9;
+            text-decoration: none;
+        }
+
+        .note {
+            margin-top: 25px;
+            color: #94a3b8;
+            font-size: 13px;
+            line-height: 1.7;
+            text-align: center;
+        }
+
+        #preview {
+            display: none;
+            max-width: 100%;
+            max-height: 300px;
+            margin: 20px auto 0;
+            border-radius: 12px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="icon">🛡️</div>
+
+        <h1>AI Image Detector</h1>
+
+        <p class="subtitle">
+            Check whether an image may be AI-generated
+            or AI-edited.
+        </p>
+
+        <form method="POST"
+              action="{{ url_for('detect_image') }}"
+              enctype="multipart/form-data">
+
+            <div class="upload-box">
+                <h3>📷 Upload Your Image</h3>
+
+                <p>Choose a JPG, JPEG or PNG image.</p>
+
+                <input
+                    type="file"
+                    id="image"
+                    name="image"
+                    accept=".jpg,.jpeg,.png,image/jpeg,image/png"
+                    required>
+
+                <img id="preview" alt="Selected image preview">
+            </div>
+
+            <button type="submit">
+                🔍 Analyze Image
+            </button>
+        </form>
+
+        <a class="back" href="{{ url_for('home') }}">
+            ← Back to Message Scanner
+        </a>
+
+        <p class="note">
+            The detector will estimate the likelihood of AI generation
+            or editing. Results may be incorrect and are not proof
+            that an image is real or fake.
+        </p>
+    </div>
+
+    <script>
+        const imageInput = document.getElementById("image");
+        const preview = document.getElementById("preview");
+
+        imageInput.addEventListener("change", function () {
+            const file = this.files[0];
+
+            if (!file) {
+                preview.style.display = "none";
+                preview.removeAttribute("src");
+                return;
+            }
+
+            if (!["image/jpeg", "image/png"].includes(file.type)) {
+                alert("Please select a JPG, JPEG or PNG image.");
+                this.value = "";
+                preview.style.display = "none";
+                return;
+            }
+
+            preview.src = URL.createObjectURL(file);
+            preview.style.display = "block";
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI ScamShield | Premium Subscription</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg: #0b0718;
+            --surface: #1b1033;
+            --card: #211438;
+            --border: #493064;
+            --purple: #9333ea;
+            --violet: #7c3aed;
+            --light-purple: #c084fc;
+            --text: #f5f0ff;
+            --muted: #c4b5d9;
+            --success: #86efac;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 35px 16px;
+            min-height: 100vh;
+            text-align: center;
+            color: var(--text);
+            background:
+                radial-gradient(
+                    circle at 50% 0%,
+                    #54218a55,
+                    transparent 42%
+                ),
+                linear-gradient(
+                    135deg,
+                    #0b0718,
+                    #160c2b 55%,
+                    #0d0920
+                );
+        }
+
+        .container {
+            max-width: 1120px;
+            margin: 0 auto;
+        }
+
+        .brand {
+            display: inline-block;
+            color: var(--light-purple);
+            font-size: 14px;
+            font-weight: bold;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+        }
+
+        h1 {
+            font-size: clamp(30px, 5vw, 44px);
+            margin: 8px 0 12px;
+            color: #ffffff;
+        }
+
+        h1 span {
+            color: var(--light-purple);
+            text-shadow: 0 0 25px #a855f755;
+        }
+
+        .subtitle {
+            max-width: 650px;
+            margin: 0 auto;
+            color: var(--muted);
+            line-height: 1.8;
+            font-size: 15px;
+        }
+
+        .plans {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 22px;
+            margin-top: 38px;
+            align-items: stretch;
+        }
+
+        .plan {
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            min-width: 0;
+            padding: 28px 22px;
+            border-radius: 20px;
+            background: linear-gradient(
+                155deg,
+                #211438,
+                #160d29
+            );
+            border: 1px solid var(--border);
+            box-shadow: 0 12px 35px #0004;
+            transition:
+                transform 0.25s ease,
+                border-color 0.25s ease,
+                box-shadow 0.25s ease;
+        }
+
+        .plan:hover {
+            transform: translateY(-6px);
+            border-color: var(--light-purple);
+            box-shadow: 0 15px 38px #9333ea25;
+        }
+
+        .plan.premium {
+            border: 1px solid #8b5cf6;
+        }
+
+        .plan.premium:hover {
+            box-shadow: 0 12px 40px #9333ea35;
+        }
+
+        .plan-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 65px;
+            height: 65px;
+            margin: 0 auto 12px;
+            border-radius: 18px;
+            background: #8b5cf622;
+            border: 1px solid #a855f755;
+            font-size: 30px;
+        }
+
+        .plan h2 {
+            font-size: 22px;
+            margin: 8px 0 12px;
+        }
+
+        .price {
+            color: var(--light-purple);
+            font-size: 27px;
+            font-weight: bold;
+            margin: 10px 0 16px;
+        }
+
+        .plan-description {
+            color: #a78bfa;
+            font-size: 13px;
+            line-height: 1.6;
+            min-height: 22px;
+            margin-bottom: 12px;
+        }
+
+        .plan-detail {
+            color: #d1c4e5;
+            line-height: 1.7;
+            font-size: 14px;
+            margin: 7px 0;
+            overflow-wrap: anywhere;
+        }
+
+        .plan-bottom {
+            width: 100%;
+            margin-top: auto;
+            padding-top: 16px;
+        }
+
+        button,
+        .back {
+            display: inline-block;
+            background: linear-gradient(
+                135deg,
+                #9333ea,
+                #6d28d9
+            );
+            color: #ffffff;
+            padding: 13px 18px;
+            border: 1px solid #c084fc55;
+            border-radius: 10px;
+            cursor: pointer;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+            margin-top: 12px;
+            transition:
+                transform 0.2s ease,
+                box-shadow 0.2s ease,
+                background 0.2s ease;
+        }
+
+        button {
+            width: 100%;
+        }
+
+        button:hover,
+        .back:hover {
+            background: linear-gradient(
+                135deg,
+                #a855f7,
+                #7c3aed
+            );
+            box-shadow: 0 0 22px #9333ea55;
+            transform: translateY(-2px);
+        }
+
+        button:focus-visible,
+        .back:focus-visible {
+            outline: 2px solid #e9d5ff;
+            outline-offset: 3px;
+        }
+
+        .message {
+            max-width: 750px;
+            margin: 20px auto;
+            padding: 13px 18px;
+            border: 1px solid #a855f755;
+            border-radius: 10px;
+            background: var(--surface);
+            color: #e9d5ff;
+            line-height: 1.6;
+            overflow-wrap: anywhere;
+        }
+
+        .active {
+            color: var(--success);
+            font-weight: bold;
+            background: #14532d33;
+            border: 1px solid #22c55e55;
+            border-radius: 10px;
+            padding: 12px 8px;
+            line-height: 1.6;
+        }
+
+        .free-label {
+            color: var(--muted);
+            font-weight: bold;
+        }
+
+        .usage {
+            margin-top: 38px;
+            padding: 25px;
+            background: linear-gradient(
+                135deg,
+                #211438,
+                #160d29
+            );
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            box-shadow: 0 10px 30px #0003;
+        }
+
+        .usage h3 {
+            margin-top: 0;
+            color: #e9d5ff;
+            font-size: 22px;
+        }
+
+        .usage p {
+            color: var(--muted);
+            line-height: 1.8;
+            overflow-wrap: anywhere;
+        }
+
+        .usage strong {
+            color: var(--light-purple);
+        }
+
+        .back-wrapper {
+            margin-top: 28px;
+        }
+
+        .back {
+            min-width: 190px;
+        }
+
+        .footer {
+            margin-top: 35px;
+            color: #9382ad;
+            font-size: 12px;
+            line-height: 1.8;
+        }
+
+        @media (max-width: 850px) {
+            .plans {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .plan:first-child {
+                grid-column: 1 / -1;
+            }
+        }
+
+        @media (max-width: 580px) {
+            body {
+                padding: 25px 13px;
+            }
+
+            .plans {
+                grid-template-columns: 1fr;
+                gap: 17px;
+            }
+
+            .plan:first-child {
+                grid-column: auto;
+            }
+
+            .plan {
+                padding: 25px 20px;
+            }
+
+            .usage {
+                padding: 20px 14px;
+            }
+
+            .brand {
+                letter-spacing: 2px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                transition: none !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+<div class="container">
+
+    <div class="brand">🛡️ AI ScamShield Security</div>
+
+    <h1>Choose Your <span>Subscription Plan</span></h1>
+
+    <p class="subtitle">
+        Upgrade the protection you need. Message and image subscriptions
+        work independently, so you stay in control.
+    </p>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <p class="message">{{ message }}</p>
+        {% endfor %}
+    {% endwith %}
+
+    <div class="plans">
+
+        
+<!-- FREE PLAN -->
+<div class="plan">
+    <div class="plan-icon">🛡️</div>
+
+    <h2>Free Plan</h2>
+
+    <p class="price">₹0</p>
+
+    <div class="plan-description">
+        Basic protection for everyone
+    </div>
+
+    <p class="plan-detail">💬 Message: 5 scans/day</p>
+    <p class="plan-detail">🖼️ Image: 3 scans/day</p>
+    <p class="plan-detail">🔗 URL: 5 scans/day</p>
+    <p class="plan-detail">📧 Email: 5 scans/day</p>
+    <p class="plan-detail">📱 QR: 5 scans/day</p>
+    <p class="plan-detail">📞 Phone: 5 checks/day</p>
+    <p class="plan-detail">📄 PDF: 5 scans/day</p>
+    <p class="plan-detail">🔐 OTP: 5 scans/day</p>
+
+    <div class="plan-bottom">
+        <p class="free-label">✓ Available by default</p>
+    </div>
+</div>
+
+
+        
+<!-- SINGLE FEATURE PLAN -->
+<div class="plan premium">
+    <div class="plan-icon">⭐</div>
+
+    <h2>Single Feature</h2>
+
+    <p class="price">₹99 / month</p>
+
+    <div class="plan-description">
+        Choose any one scanner
+    </div>
+
+    <p class="plan-detail">✓ Message Scanner</p>
+    <p class="plan-detail">✓ Image Scanner</p>
+    <p class="plan-detail">✓ URL Scanner</p>
+    <p class="plan-detail">✓ Email Scanner</p>
+    <p class="plan-detail">✓ QR Scanner</p>
+    <p class="plan-detail">✓ Phone Checker</p>
+    <p class="plan-detail">✓ PDF Scanner</p>
+    <p class="plan-detail">✓ OTP Scanner</p>
+
+    <div class="plan-bottom">
+        <p class="plan-detail">Select one feature to activate:</p>
+
+        {% for key, name in [
+            ('message', 'Message'),
+            ('image', 'Image'),
+            ('url', 'URL'),
+            ('email', 'Email'),
+            ('qr', 'QR'),
+            ('phone', 'Phone'),
+            ('pdf', 'PDF'),
+            ('otp', 'OTP')
+        ] %}
+            <form action="{{ url_for('upgrade_plan', plan=key) }}" method="POST">
+                <button type="submit">Choose {{ name }} – ₹99</button>
+            </form>
+        {% endfor %}
+    </div>
+</div>
+
+<!-- ALL ACCESS PLAN -->
+<div class="plan premium">
+    <div class="plan-icon">👑</div>
+
+    <h2>All Access</h2>
+
+    <p class="price">₹699 / month</p>
+
+    <div class="plan-description">
+        Complete protection with all 8 scanners
+    </div>
+
+    <p class="plan-detail">✓ Unlimited Message Scans</p>
+    <p class="plan-detail">✓ Unlimited Image Scans</p>
+    <p class="plan-detail">✓ Unlimited URL Scans</p>
+    <p class="plan-detail">✓ Unlimited Email Scans</p>
+    <p class="plan-detail">✓ Unlimited QR Scans</p>
+    <p class="plan-detail">✓ Unlimited Phone Checks</p>
+    <p class="plan-detail">✓ Unlimited PDF Scans</p>
+    <p class="plan-detail">✓ Unlimited OTP Scans</p>
+    <p class="plan-detail">✓ 30 Days Subscription</p>
+
+    <div class="plan-bottom">
+        <form action="{{ url_for('upgrade_plan', plan='all_access') }}" method="POST">
+            <button type="submit">Get All Access – ₹699</button>
+        </form>
+    </div>
+</div>
+
+</div>
+
+<!-- TODAY'S SCAN USAGE -->
+<div class="usage">
+    <h3>📊 Today's Scan Usage</h3>
+
+    {% for key, name, limit in [
+        ('message', 'Message', 5),
+        ('image', 'Image', 3),
+        ('url', 'URL', 5),
+        ('email', 'Email', 5),
+        ('qr', 'QR', 5),
+        ('phone', 'Phone', 5),
+        ('pdf', 'PDF', 5),
+        ('otp', 'OTP', 5)
+    ] %}
+        <p>
+            {{ name }} Scans:
+            <strong>{{ usage[key] }} / {{ limit }}</strong>
+        </p>
+    {% endfor %}
+</div>
+
+
+        
+    
+    <div class="back-wrapper">
+        <a class="back" href="{{ url_for('index') }}">
+            ← Back to Dashboard
+        </a>
+    </div>
+
+    <div class="footer">
+        AI ScamShield · AIML Mini Project · Think Smart. Browse Safe.
+    </div>
+
+</div>
+</body>
+</html>
+```
