@@ -2763,6 +2763,11 @@ def clear_history():
 
 # Initialize database for Render / Gunicorn
 init_db()
+with get_db() as conn:
+    print("DATABASE PATH:", DATABASE_PATH)
+    print("TOTAL USERS:", conn.execute(
+        "SELECT COUNT(*) FROM users"
+    ).fetchone()[0])
 
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=5000, debug=True)
