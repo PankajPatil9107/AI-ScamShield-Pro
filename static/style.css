@@ -4465,4 +4465,28 @@ main.container {
     transform: translateY(-3px);
 }
 
+/* Fix Password Eye Icon Position */
+.input-wrap {
+    position: relative !important;
+}
+
+.input-wrap input {
+    width: 100%;
+    padding-right: 60px !important;
+}
+
+.input-wrap .password-toggle {
+    position: absolute !important;
+    right: 18px !important;
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+    margin: 0 !important;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent !important;
+    border: none !important;
+    cursor: pointer;
+}
 

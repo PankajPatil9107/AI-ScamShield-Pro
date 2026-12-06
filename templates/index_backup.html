@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI ScamShield Pro | Dashboard</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<nav class="navbar">
+    <div class="brand">🛡️ AI <span>ScamShield</span> Pro</div>
+
+    <div class="nav-links">
+        <a href="{{ url_for('index') }}">Dashboard</a>
+        <a href="{{ url_for('index') }}#about">About</a>
+        <a href="{{ url_for('index') }}#features">Features</a>
+        <a href="{{ url_for('index') }}#contact">Contact</a>
+        <a href="{{ url_for('history') }}">Scan History</a>
+        <a href="{{ url_for('url_scanner') }}">URL Scanner</a>
+        <a href="{{ url_for('admin_password') }}">Admin</a>
+        <a href="{{ url_for('logout') }}">Logout ↗</a>
+    </div>
+</nav>
+
+<main class="container">
+
+    <section class="hero">
+        <div>
+            <p class="eyebrow">CYBERSECURITY INTELLIGENCE PLATFORM</p>
+
+            <h1>Welcome back, <span>{{ username }}</span></h1>
+
+            <p class="muted">
+                Detect suspicious messages and inspect images
+                from one secure dashboard.
+            </p>
+        </div>
+
+        <div class="shield-art">
+    <div class="shield-icon">🛡️</div>
+</div>
+    </section>
+
+    <!-- FLASH MESSAGES -->
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <div class="flash {{ category }}">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endwith %}
+
+
+    <!-- DASHBOARD STATISTICS -->
+
+<div class="section-title">
+    <div>
+        <p class="eyebrow">OVERVIEW</p>
+        <h2>Dashboard Statistics</h2>
+    </div>
+
+    <span class="live-badge">● SYSTEM OVERVIEW</span>
+</div>
+
+<section class="stats">
+
+    <article class="stat-card">
+        <div class="stat-icon">🔎</div>
+        <p>Total Scans</p>
+        <strong>{{ stats.total_scans }}</strong>
+        <small>All recorded scans</small>
+    </article>
+
+    <article class="stat-card">
+        <div class="stat-icon">💬</div>
+        <p>Message Scans</p>
+        <strong>{{ stats.message_scans }}</strong>
+        <small>Text risk checks</small>
+    </article>
+
+    <article class="stat-card">
+        <div class="stat-icon">🖼️</div>
+        <p>Image Scans</p>
+        <strong>{{ stats.image_scans }}</strong>
+        <small>AI image analysis</small>
+    </article>
+
+    <article class="stat-card">
+        <div class="stat-icon">🔗</div>
+        <p>URL Scans</p>
+        <strong>{{ stats.url_scans }}</strong>
+        <small>Suspicious link checks</small>
+    </article>
+
+    <article class="stat-card">
+        <div class="stat-icon">📧</div>
+        <p>Email Scans</p>
+        <strong>{{ stats.email_scans }}</strong>
+        <small>Email security analysis</small>
+    </article>
+
+    <article class="stat-card">
+        <div class="stat-icon">📷</div>
+        <p>QR Scans</p>
+        <strong>{{ stats.qr_scans }}</strong>
+        <small>QR code checks</small>
+    </article>
+
+    <article class="stat-card">
+        <div class="stat-icon">📱</div>
+        <p>Phone Checks</p>
+        <strong>{{ stats.phone_scans }}</strong>
+        <small>Phone number validation</small>
+    </article>
+
+    <article class="stat-card">
+        <div class="stat-icon">📄</div>
+        <p>PDF Scans</p>
+        <strong>{{ stats.pdf_scans }}</strong>
+        <small>PDF security checks</small>
+    </article>
+
+    <article class="stat-card">
+        <div class="stat-icon">🔐</div>
+        <p>OTP Scans</p>
+        <strong>{{ stats.otp_scans }}</strong>
+        <small>OTP scam detection</small>
+    </article>
+
+    <article class="stat-card alert-card">
+        <div class="stat-icon">🚨</div>
+        <p>High-Risk Alerts</p>
+        <strong>{{ stats.high_risk_alerts }}</strong>
+        <small>Flagged message scans</small>
+    </article>
+
+</section>
+<!-- ADVANCED ANALYTICS -->
+
+<section class="analytics-section">
+
+    <div class="section-title">
+        <div>
+            <p class="eyebrow">INTELLIGENCE REPORT</p>
+            <h2>Advanced Security Analytics</h2>
+            <p class="muted">Visual overview of your scanning activity.</p>
+        </div>
+
+        <span class="live-badge">● ANALYTICS ACTIVE</span>
+    </div>
+
+    <div class="analytics-grid">
+
+        <div class="analytics-card">
+            <h3>Scan Distribution</h3>
+            <p class="muted">Message Scans vs Image Scans</p>
+            <canvas id="scanChart"></canvas>
+        </div>
+
+        <div class="analytics-card">
+            <h3>Security Overview</h3>
+            <p class="muted">Total scans and high-risk alerts</p>
+            <canvas id="securityChart"></canvas>
+        </div>
+
+    </div>
+
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const messageScans = {{ stats.message_scans | default(0) | int }};
+    const imageScans = {{ stats.image_scans | default(0) | int }};
+    const urlScans = {{ stats.url_scans | default(0) | int }};
+    const emailScans = {{ stats.email_scans | default(0) | int }};
+    const qrScans = {{ stats.qr_scans | default(0) | int }};
+    const phoneScans = {{ stats.phone_scans | default(0) | int }};
+    const pdfScans = {{ stats.pdf_scans | default(0) | int }};
+    const otpScans = {{ stats.otp_scans | default(0) | int }};
+
+    const totalScans = {{ stats.total_scans | default(0) | int }};
+    const highRisk = {{ stats.high_risk_alerts | default(0) | int }};
+
+    new Chart(document.getElementById("scanChart"), {
+        type: "doughnut",
+        data: {
+            labels: [
+                "Message",
+                "Image",
+                "URL",
+                "Email",
+                "QR",
+                "Phone",
+                "PDF",
+                "OTP"
+            ],
+            datasets: [{
+                data: [
+                    messageScans,
+                    imageScans,
+                    urlScans,
+                    emailScans,
+                    qrScans,
+                    phoneScans,
+                    pdfScans,
+                    otpScans
+                ],
+                backgroundColor: [
+                    "#00d9ff",
+                    "#8b5cf6",
+                    "#22c55e",
+                    "#f59e0b",
+                    "#ec4899",
+                    "#06b6d4",
+                    "#ef4444",
+                    "#a3e635"
+                ],
+                borderWidth: 0
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: true,
+            animation: {
+                animateScale: true,
+                duration: 1800
+            },
+            plugins: {
+                legend: {
+                    position: "bottom",
+                    labels: {
+                        color: "#ffffff",
+                        padding: 15
+                    }
+                }
+            }
+        }
+    });
+
+    new Chart(document.getElementById("securityChart"), {
+        type: "bar",
+        data: {
+            labels: ["Total Scans", "High-Risk Alerts"],
+            datasets: [{
+                data: [totalScans, highRisk],
+                backgroundColor: ["#00d9ff", "#ff4d6d"],
+                borderRadius: 10
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: true,
+            plugins: {
+                legend: { display: false }
+            },
+            scales: {
+                x: {
+                    ticks: { color: "#ffffff" },
+                    grid: { display: false }
+                },
+                y: {
+                    beginAtZero: true,
+                    ticks: {
+                        color: "#ffffff",
+                        precision: 0
+                    },
+                    grid: { color: "#ffffff15" }
+                }
+            }
+        }
+    });
+
+});
+</script>
+<!-- PREMIUM MESSAGE & IMAGE SCANNERS -->
+
+<section class="scanner-premium-section">
+
+    <div class="url-premium-section">
+
+        <a href="{{ url_for('message_scanner') }}" class="url-premium-card">
+            <div class="url-premium-icon">💬</div>
+
+            <div class="url-premium-content">
+                <span class="premium-badge">MESSAGE PROTECTION</span>
+
+                <h2>Message Scam Scanner</h2>
+
+                <p>
+                    Analyze suspicious SMS, emails and messages
+                    to identify common scam warning signs.
+                </p>
+
+                <span class="url-premium-button">
+                    Scan Message Now →
+                </span>
+            </div>
+
+            <div class="url-premium-glow"></div>
+
+        </a>
+
+    </div>
+
+    <div class="url-premium-section">
+
+        <a href="{{ url_for('image_scanner') }}" class="url-premium-card">
+
+            <div class="url-premium-icon">🖼️</div>
+
+            <div class="url-premium-content">
+                <span class="premium-badge">AI IMAGE PROTECTION</span>
+
+                <h2>AI Image Detector</h2>
+
+                <p>
+                    Analyze uploaded images using the AI image
+                    detection model.
+                </p>
+
+                <span class="url-premium-button">
+                    Analyze Image Now →
+                </span>
+            </div>
+
+            <div class="url-premium-glow"></div>
+
+        </a>
+
+    </div>
+
+</section>
+<!-- URL SCANNER PREMIUM CARD -->
+
+<section class="url-premium-section">
+
+    <a href="{{ url_for('url_scanner') }}"
+       class="url-premium-card">
+
+        <div class="url-premium-icon">🔗</div>
+
+        <div class="url-premium-content">
+            <span class="premium-badge">NEW FEATURE</span>
+
+            <h2>AI URL Scanner</h2>
+
+            <p>
+                Detect suspicious links, phishing patterns
+                and potentially dangerous URLs.
+            </p>
+
+            <span class="url-premium-button">
+                Scan URL Now →
+            </span>
+        </div>
+
+        <div class="url-premium-glow"></div>
+
+    </a>
+
+
+</section>
+<!-- EMAIL SCANNER PREMIUM CARD -->
+
+<section class="url-premium-section">
+
+    <a href="{{ url_for('email_scanner') }}"
+       class="url-premium-card">
+
+        <div class="url-premium-icon">📧</div>
+
+        <div class="url-premium-content">
+
+            <span class="premium-badge">EMAIL PROTECTION</span>
+
+            <h2>AI Email Analyzer</h2>
+
+            <p>
+                Analyze suspicious email content and identify
+                possible phishing keywords and scam warning signs.
+            </p>
+
+            <span class="url-premium-button">
+                Analyze Email Now →
+            </span>
+
+        </div>
+
+        <div class="url-premium-glow"></div>
+
+    </a>
+
+</section>
+<!-- PDF SCAM SCANNER PREMIUM CARD -->
+
+<section class="url-premium-section">
+
+    <a href="{{ url_for('pdf_scanner') }}"
+       class="url-premium-card">
+
+        <div class="url-premium-icon">📄</div>
+
+        <div class="url-premium-content">
+
+            <span class="premium-badge">PDF SECURITY PROTECTION</span>
+
+            <h2>PDF Scam Scanner</h2>
+
+            <p>
+                Scan PDF documents to detect suspicious keywords,
+                fraud messages and possible scam warnings.
+            </p>
+
+            <span class="url-premium-button">
+                Scan PDF Now →
+            </span>
+
+        </div>
+
+        <div class="url-premium-glow"></div>
+
+    </a>
+
+</section>
+<!-- QR CODE SCANNER PREMIUM CARD -->
+
+<section class="url-premium-section">
+
+    <a href="{{ url_for('qr_scanner') }}"
+       class="url-premium-card">
+
+        <div class="url-premium-icon">📷</div>
+
+        <div class="url-premium-content">
+
+            <span class="premium-badge">QR CODE PROTECTION</span>
+
+            <h2>AI QR Code Scanner</h2>
+
+            <p>
+                Scan QR code images, extract URLs and identify
+                possible phishing links and suspicious content.
+            </p>
+
+            <span class="url-premium-button">
+                Scan QR Code Now →
+            </span>
+
+        </div>
+
+        <div class="url-premium-glow"></div>
+
+    </a>
+
+</section>
+<a href="{{ url_for('phone_risk_checker') }}"
+   class="url-premium-card">
+
+    <div class="url-premium-icon">📱</div>
+
+    <div class="url-premium-content">
+
+        <span class="premium-badge">PHONE SECURITY PROTECTION</span>
+
+        <h2>Phone Risk Checker</h2>
+
+        <p>
+            Check phone number validity, country information,
+            number type and available carrier details.
+        </p>
+
+        <span class="url-premium-button">
+            Check Phone Number →
+        </span>
+
+    </div>
+
+    <div class="url-premium-glow"></div>
+
+</a>
+<!-- OTP SCAM DETECTOR PREMIUM CARD -->
+
+<section class="url-premium-section">
+
+    <a href="{{ url_for('otp_scanner') }}"
+       class="url-premium-card">
+
+        <div class="url-premium-icon">🔐</div>
+
+        <div class="url-premium-content">
+
+            <span class="premium-badge">OTP SECURITY PROTECTION</span>
+
+            <h2>OTP Scam Detector</h2>
+
+            <p>
+                Analyze suspicious SMS messages and identify
+                OTP sharing requests, fake verification alerts
+                and possible OTP scams.
+            </p>
+
+            <span class="url-premium-button">
+                Scan OTP Message →
+            </span>
+
+        </div>
+
+        <div class="url-premium-glow"></div>
+
+    </a>
+
+</section>
+<!-- SCAN HISTORY -->
+
+<div class="history-row">
+    <a class="secondary-button"
+       href="{{ url_for('history') }}">
+        📋 Open Scan History →
+    </a>
+</div>
+
+
+<!-- PREMIUM SECURITY CENTER -->
+
+<section class="security-center">
+
+    <div class="section-title">
+        <div>
+            <p class="eyebrow">PROTECTION MONITOR</p>
+            <h2>Security Center</h2>
+            <p class="muted">Complete overview of security scanning modules.</p>
+        </div>
+
+        <span class="live-badge">● MONITORING</span>
+    </div>
+
+    <div class="security-grid">
+
+        <article class="security-card">
+            <div class="security-icon">💬</div>
+            <h3>Message Protection</h3>
+            <p>Scam message detection</p>
+            <span class="security-label">AVAILABLE</span>
+        </article>
+
+        <article class="security-card">
+            <div class="security-icon">🖼️</div>
+            <h3>Image Protection</h3>
+            <p>AI-generated image detection</p>
+            <span class="security-label">AVAILABLE</span>
+        </article>
+
+        <article class="security-card">
+            <div class="security-icon">🔗</div>
+            <h3>URL Protection</h3>
+            <p>Suspicious link scanning</p>
+            <span class="security-label">AVAILABLE</span>
+        </article>
+
+        <article class="security-card">
+            <div class="security-icon">📧</div>
+            <h3>Email Protection</h3>
+            <p>Email security analysis</p>
+            <span class="security-label">AVAILABLE</span>
+        </article>
+
+        <article class="security-card">
+            <div class="security-icon">📱</div>
+            <h3>QR Protection</h3>
+            <p>QR code security scanning</p>
+            <span class="security-label">AVAILABLE</span>
+        </article>
+
+        <article class="security-card">
+            <div class="security-icon">☎️</div>
+            <h3>Phone Protection</h3>
+            <p>Phone number checking</p>
+            <span class="security-label">AVAILABLE</span>
+        </article>
+
+        <article class="security-card">
+            <div class="security-icon">📄</div>
+            <h3>PDF Protection</h3>
+            <p>PDF security scanning</p>
+            <span class="security-label">AVAILABLE</span>
+        </article>
+
+        <article class="security-card">
+            <div class="security-icon">🔐</div>
+            <h3>OTP Protection</h3>
+            <p>OTP scam detection</p>
+            <span class="security-label">AVAILABLE</span>
+        </article>
+
+        <article class="security-card">
+            <div class="security-icon">🚨</div>
+            <h3>Threat Alerts</h3>
+            <p>High-risk scans detected</p>
+            <strong>{{ stats.high_risk_alerts }}</strong>
+        </article>
+
+        <article class="security-card">
+            <div class="security-icon">📊</div>
+            <h3>Total Activity</h3>
+            <p>Recorded scanning activity</p>
+            <strong>{{ stats.total_scans }}</strong>
+        </article>
+
+    </div>
+
+</section>
+   
+       
+
+        
+
+            
+
+    <!-- HISTORY -->
+
+    <div class="history-row">
+
+        <a class="secondary-button"
+           href="{{ url_for('history') }}">
+            📋 Open Scan History →
+        </a>
+
+    </div>
+
+
+    <!-- ABOUT -->
+
+    <section id="about" class="info-section">
+
+        <p class="eyebrow">ABOUT THE PROJECT</p>
+
+        <h2>Security Awareness, Made Simpler.</h2>
+
+        <p class="muted">
+            AI ScamShield is a web application designed to improve
+            awareness about online scams and digital safety.
+            It helps users check suspicious messages and analyze
+            images that may be AI-generated.
+        </p>
+
+    </section>
+
+
+    <!-- FEATURES -->
+
+    <section id="features" class="info-section">
+
+        <p class="eyebrow">PLATFORM CAPABILITIES</p>
+
+        <h2>Core Features</h2>
+
+        <div class="feature-grid">
+
+            <article class="feature-card">
+                <span>💬</span>
+                <h3>Message Scanner</h3>
+                <p>
+                    Checks submitted messages for configured
+                    scam keywords and warning signs.
+                </p>
+            </article>
+
+            <article class="feature-card">
+                <span>🖼️</span>
+                <h3>AI Image Detector</h3>
+                <p>
+                    Displays the image model's predicted
+                    label and confidence.
+                </p>
+            </article>
+
+            <article class="feature-card">
+                <span>📊</span>
+                <h3>Dashboard Analytics</h3>
+                <p>
+                    Shows scan totals and high-risk alert counts.
+                </p>
+            </article>
+
+            <article class="feature-card">
+                <span>📋</span>
+                <h3>Scan History</h3>
+                <p>
+                    Lets users review previous scan records.
+                </p>
+            </article>
+
+        </div>
+
+    </section>
+
+
+    <!-- CONTACT -->
+
+    <section id="contact" class="info-section">
+
+        <p class="eyebrow">PROJECT INFORMATION</p>
+
+        <h2>Contact & Team</h2>
+
+        <div class="feature-grid">
+
+            <article class="feature-card">
+                <span>🎓</span>
+                <h3>College</h3>
+                <p>
+                    Vidya Samvardhak Mandal’s Somashekhar R.
+                    Kothiwale Institute of Technology, Nipani
+                </p>
+            </article>
+
+            <article class="feature-card">
+                <span>👥</span>
+                <h3>Group Members</h3>
+                <p>
+                    PANKAJ PATIL<br>
+                    SANDEEP PATIL<br>
+                    SANIKA CHAVAN<br>
+                    SRUSHTI BADAKAR
+                </p>
+            </article>
+
+            <article class="feature-card">
+                <span>👨‍🏫</span>
+                <h3>Project Guide</h3>
+                <p>PROF. VIDYASHRI B</p>
+            </article>
+
+            <article class="feature-card">
+                <span>📧</span>
+                <h3>Email</h3>
+                <p>
+                    <a href="mailto:VSMSRKIT12@gmail.com">
+                        VSMSRKIT12@gmail.com
+                    </a>
+                </p>
+            </article>
+
+        </div>
+
+    </section>
+
+</main>
+
+<footer>
+    🛡️ AI ScamShield Pro · Cyber Safety Awareness Platform
+</footer>
+
+</body>
+</html

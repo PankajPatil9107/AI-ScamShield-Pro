@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI ScamShield - Subscription</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #e0f7fa, #f3e5f5);
+            margin: 0;
+            padding: 30px 15px;
+            text-align: center;
+        }
+
+        h1 { color: #173b65; }
+
+        .plans {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .plan {
+            background: white;
+            padding: 25px;
+            width: 280px;
+            max-width: 85%;
+            border-radius: 16px;
+            box-shadow: 0 5px 18px #0002;
+        }
+
+        .premium { border: 2px solid #168aad; }
+
+        .price {
+            font-size: 26px;
+            font-weight: bold;
+            color: #168aad;
+        }
+
+        button, .back {
+            display: inline-block;
+            background: #087e8b;
+            color: white;
+            padding: 12px 18px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            text-decoration: none;
+            margin-top: 15px;
+        }
+
+        button:hover, .back:hover {
+            background: #075e66;
+        }
+
+        .message { color: #176b37; }
+
+        .active { color: #176b37; font-weight: bold; }
+
+        .usage {
+            margin-top: 30px;
+            color: #173b65;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>🛡️ AI ScamShield</h1>
+    <h2>Choose Your Subscription Plan</h2>
+    <p>Activate either premium feature independently.</p>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <p class="message">{{ message }}</p>
+        {% endfor %}
+    {% endwith %}
+
+    <div class="plans">
+
+        <div class="plan">
+            <h2>Free Plan</h2>
+            <p class="price">₹0</p>
+            <p>Message: 5 scans per day</p>
+            <p>Image: 3 scans per day</p>
+            <p>Basic scam detection</p>
+            <strong>Available by default</strong>
+        </div>
+
+        <div class="plan premium">
+            <h2>💬 Message Premium</h2>
+            <p class="price">Free Demo</p>
+            <p>Unlimited message scans</p>
+            <p>Image scans remain limited to 3/day</p>
+
+            {% if message_plan == 'premium' %}
+                <p class="active">✓ Message Premium Active</p>
+            {% else %}
+                <form action="{{ url_for('upgrade_message') }}" method="POST">
+                    <button type="submit">
+                        Activate Message Premium
+                    </button>
+                </form>
+            {% endif %}
+        </div>
+
+        <div class="plan premium">
+            <h2>🖼️ Image Premium</h2>
+            <p class="price">Free Demo</p>
+            <p>Unlimited image scans</p>
+            <p>Message scans remain limited to 5/day</p>
+
+            {% if image_plan == 'premium' %}
+                <p class="active">✓ Image Premium Active</p>
+            {% else %}
+                <form action="{{ url_for('upgrade_image') }}" method="POST">
+                    <button type="submit">
+                        Activate Image Premium
+                    </button>
+                </form>
+            {% endif %}
+        </div>
+
+    </div>
+
+    <div class="usage">
+        <h3>Today's Scan Usage</h3>
+
+        <p>
+            Message scans:
+            {% if message_plan == 'premium' %}
+                {{ message_used }} — Unlimited
+            {% else %}
+                {{ message_used }} / 5
+            {% endif %}
+        </p>
+
+        <p>
+            Image scans:
+            {% if image_plan == 'premium' %}
+                {{ image_used }} — Unlimited
+            {% else %}
+                {{ image_used }} / 3
+            {% endif %}
+        </p>
+    </div>
+
+    <a class="back" href="{{ url_for('index') }}">
+        Back to Dashboard
+    </a>
+</body>
+</html>
+```
